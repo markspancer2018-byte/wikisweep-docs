@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Privacy Policy &amp; Data Security — WikiSweep</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <a class="brand" href="index.html">
+          <img src="assets/logo-144.png" alt="WikiSweep logo" />
+          <span>WikiSweep</span>
+        </a>
+        <nav class="nav">
+          <a href="index.html">Overview</a>
+          <a href="docs.html">Documentation</a>
+          <a class="active" href="privacy.html">Privacy &amp; Security</a>
+          <a href="eula.html">EULA</a>
+          <a href="support.html">Support</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <article class="doc-article">
+        <h1>Privacy Policy &amp; Zero-Egress Data Processing Statement</h1>
+        <p><strong>Effective Date:</strong> December 7, 2026</p>
+
+        <div class="notice">
+          <strong>Runs on Atlassian Guarantee:</strong> WikiSweep runs exclusively on Atlassian
+          Forge serverless infrastructure (<code>nodejs22.x</code>) and stores review states and
+          policies solely inside Atlassian Forge KVS (<code>@forge/kvs</code>). Zero customer
+          Confluence data ever leaves Atlassian's cloud boundary.
+        </div>
+
+        <h2>1. Zero External Data Egress</h2>
+        <p>
+          WikiSweep operates zero external servers, databases, or third-party analytics trackers.
+          <code>manifest.yml</code> declares zero <code>permissions.external</code> domains. All
+          Confluence API calls run via <code>api.asUser()</code> so space and page access controls
+          are strictly enforced per user.
+        </p>
+
+        <h2>2. Scopes &amp; Stored Metadata</h2>
+        <ul>
+          <li><code>read:space:confluence</code>, <code>read:page:confluence</code>, <code>read:confluence-content.summary</code>: Read space hierarchy, page timestamps, and storage body links during on-demand scans (never persisted externally).</li>
+          <li><code>write:page:confluence</code>, <code>write:confluence-content</code>: Archive pages only when explicitly triggered by an authorized user.</li>
+          <li><code>storage:app</code>: Persist cleanup thresholds, owner review/fresh-verification states, and cleanup activity log inside tenant-isolated Forge KVS.</li>
+        </ul>
+
+        <h2>3. Data Residency, Retention &amp; Contact</h2>
+        <p>
+          Data residency aligns natively with your Confluence Cloud tenant. Uninstalling WikiSweep
+          immediately revokes access and purges tenant storage according to Atlassian Forge lifecycle
+          policies. Contact: <a href="mailto:markspancer2018@gmail.com">markspancer2018@gmail.com</a>.
+        </p>
+      </article>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <span>WikiSweep for Confluence Cloud — Built 100% on Atlassian Forge.</span>
+        <span>
+          <a href="index.html">Overview</a> · <a href="eula.html">EULA</a> ·
+          <a href="support.html">Support</a>
+        </span>
+      </div>
+    </footer>
+  </body>
+</html>

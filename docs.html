@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Documentation — WikiSweep for Confluence Cloud</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <a class="brand" href="index.html">
+          <img src="assets/logo-144.png" alt="WikiSweep logo" />
+          <span>WikiSweep</span>
+        </a>
+        <nav class="nav">
+          <a href="index.html">Overview</a>
+          <a class="active" href="docs.html">Documentation</a>
+          <a href="privacy.html">Privacy &amp; Security</a>
+          <a href="eula.html">EULA</a>
+          <a href="support.html">Support</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <article class="doc-article">
+        <h1>WikiSweep Administrator &amp; Space Owner Guide</h1>
+        <p>Scan Confluence spaces, route stale docs for owner verification, and archive obsolete content safely.</p>
+
+        <h2>1. Opening WikiSweep</h2>
+        <ul>
+          <li><strong>Global View:</strong> Confluence top navigation → <strong>Apps → WikiSweep Page Cleaner</strong>.</li>
+          <li><strong>Space View:</strong> Space sidebar → <strong>Apps → WikiSweep Cleaner</strong>.</li>
+          <li><strong>Page Byline:</strong> Underneath any page title → click <strong>WikiSweep Freshness</strong>.</li>
+        </ul>
+
+        <h2>2. Running a Space Hygiene Scan</h2>
+        <ol>
+          <li>Select a Confluence Space and click <strong>Scan Space</strong>.</li>
+          <li>Review KPIs: Hygiene Score, Zombie pages, Orphaned pages, Broken Links, and Empty Stubs.</li>
+          <li>Filter by finding type or search by title, then select pages for bulk actions.</li>
+        </ol>
+
+        <h2>3. Owner Review &amp; Archival Workflow</h2>
+        <ul>
+          <li><strong>Request Owner Review:</strong> Marks selected pages as pending review with your configured grace period (default 14 days).</li>
+          <li><strong>Mark Verified Fresh:</strong> Resets the effective freshness clock for pages confirmed still valid, without creating noisy edit history.</li>
+          <li><strong>Approve Archive / Archive Now:</strong> Records approval and archives pages natively via Confluence using the caller's permissions (<code>asUser()</code>).</li>
+        </ul>
+
+        <h2>4. Configuring Policies &amp; Exporting Reports</h2>
+        <p>
+          Customize stale/warning day thresholds, minimum stub character length, and detection rules
+          under <strong>Cleanup Policies</strong>. Export <strong>HTML / Print PDF</strong> or
+          formula-safe <strong>CSV</strong> reports directly from the scanner toolbar.
+        </p>
+      </article>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <span>WikiSweep for Confluence Cloud — Built 100% on Atlassian Forge.</span>
+        <span>
+          <a href="privacy.html">Privacy Policy</a> · <a href="eula.html">EULA</a> ·
+          <a href="support.html">Support</a>
+        </span>
+      </div>
+    </footer>
+  </body>
+</html>
