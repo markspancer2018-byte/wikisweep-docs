@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Security Policy — WikiSweep by ChangeGuard Labs</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <a class="brand" href="index.html">
+          <img src="assets/logo-144.png" alt="WikiSweep logo" />
+          <span>WikiSweep</span>
+        </a>
+        <nav class="nav">
+          <a href="index.html">Overview</a>
+          <a href="docs.html">Documentation</a>
+          <a href="privacy.html">Privacy</a>
+          <a class="active" href="security.html">Security</a>
+          <a href="eula.html">EULA</a>
+          <a href="support.html">Support</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <article class="doc-article">
+        <h1>Partner Security Policy</h1>
+        <p><strong>Publisher:</strong> ChangeGuard Labs</p>
+        <p><strong>Product:</strong> WikiSweep: Stale &amp; Orphan Page Cleaner (Confluence Cloud)</p>
+        <p><strong>Last Updated:</strong> December 23, 2026</p>
+
+        <div class="notice">
+          <strong>Runs on Atlassian Security Boundary:</strong> WikiSweep is built 100% on Atlassian
+          Forge serverless infrastructure (<code>nodejs22.x</code>) with zero external servers,
+          zero external databases, and zero outbound data egress. All Confluence data remains inside
+          Atlassian's cloud security boundary at all times.
+        </div>
+
+        <h2>1. Security Controls &amp; Architecture</h2>
+        <ul>
+          <li>
+            <strong>Zero External Hosting &amp; Egress:</strong> <code>manifest.yml</code> declares
+            no <code>permissions.external</code> endpoints. WikiSweep has no third-party APIs,
+            external analytics, or off-platform storage.
+          </li>
+          <li>
+            <strong>Access Control &amp; Least Privilege:</strong> All Confluence API calls execute
+            via <code>api.asUser()</code> (never <code>asApp()</code>), ensuring every scan,
+            review, and archive action strictly honors the signed-in user's Confluence space and
+            page permissions. Only the minimum required scopes are declared.
+          </li>
+          <li>
+            <strong>Data Protection &amp; Tenant Isolation:</strong> App configuration, review
+            statuses, and cleanup activity logs are stored exclusively inside tenant-isolated
+            Atlassian Forge Hosted Storage (<code>@forge/kvs</code>) encrypted at rest and in
+            transit by Atlassian.
+          </li>
+          <li>
+            <strong>Application Hardening &amp; Safe Coding:</strong> Strict TypeScript type
+            checking, input validation, output/HTML escaping, and CSV formula injection
+            neutralization (CWE-1236) protect generated exports and UI views. No customer PII,
+            tokens, or page bodies are written to application logs.
+          </li>
+          <li>
+            <strong>Credential Hygiene &amp; Developer Access:</strong> WikiSweep uses no static
+            API keys, personal access tokens (PATs), or shared secrets. Developer Atlassian,
+            GitHub, and email accounts are protected with multi-factor authentication (MFA), and
+            development workstations use disk encryption, OS firewalls, and automated updates.
+          </li>
+          <li>
+            <strong>Monitoring &amp; Logging:</strong> Runtime logs and operational telemetry are
+            managed natively within Atlassian Forge Developer Console without external log
+            forwarding.
+          </li>
+        </ul>
+
+        <h2>2. Vulnerability Management Process</h2>
+        <p>
+          ChangeGuard Labs maintains a structured vulnerability reporting, triage, and remediation
+          lifecycle aligned with the Atlassian Marketplace Security Bug Fix Policy:
+        </p>
+        <ul>
+          <li>
+            <strong>Reporting:</strong> Security researchers, customers, and Atlassian staff may
+            report suspected vulnerabilities directly to
+            <a href="mailto:markspancer2018@gmail.com">markspancer2018@gmail.com</a> with the
+            subject line <code>[SECURITY] WikiSweep</code>. Please include reproduction steps and
+            affected versions.
+          </li>
+          <li>
+            <strong>Acknowledgment &amp; Triage:</strong> All security reports are acknowledged
+            within <strong>24 hours</strong>, reproduced in an isolated development Confluence
+            tenant, and classified by severity (Critical, High, Medium, or Low) based on
+            exploitability and customer impact.
+          </li>
+          <li>
+            <strong>Remediation SLAs:</strong> Confirmed vulnerabilities are patched, verified,
+            and released to production within Atlassian-aligned timeframes:
+            <ul>
+              <li><strong>Critical:</strong> Immediate containment; fix target within 24 hours (maximum 7 days).</li>
+              <li><strong>High:</strong> Fix target within 14 days.</li>
+              <li><strong>Medium:</strong> Fix target within 30 days.</li>
+              <li><strong>Low:</strong> Fix target within 90 days.</li>
+            </ul>
+          </li>
+          <li>
+            <strong>Automated Verification &amp; Dependency Checks:</strong> Every release runs
+            automated static checks (<code>tsc --noEmit</code> and <code>forge lint</code>),
+            automated unit tests, and dependency vulnerability scanning (<code>npm audit</code>)
+            prior to deployment.
+          </li>
+        </ul>
+
+        <h2>3. Security Incident Response &amp; Notification</h2>
+        <p>
+          In the event of a suspected or confirmed security incident affecting WikiSweep or
+          customer data, ChangeGuard Labs follows a five-stage response workflow consistent with
+          Atlassian Marketplace Security Incident Management Guidelines:
+        </p>
+        <ol>
+          <li>
+            <strong>Detection &amp; Initial Assessment:</strong> Review Atlassian Forge runtime
+            logs, customer reports, and Atlassian security notifications to determine scope and
+            severity.
+          </li>
+          <li>
+            <strong>Containment:</strong> Immediately restrict affected functionality or deploy a
+            rollback/hotfix via Atlassian Forge production deployments, and revoke any potentially
+            impacted credentials.
+          </li>
+          <li>
+            <strong>Investigation &amp; Eradication:</strong> Identify the root cause, verify
+            whether any tenant metadata in <code>@forge/kvs</code> was affected, and remove the
+            underlying defect.
+          </li>
+          <li>
+            <strong>Recovery &amp; Customer Notification:</strong> Validate service integrity and
+            notify affected customers and Atlassian without undue delay, providing impact details,
+            mitigation steps, and remediation status.
+          </li>
+          <li>
+            <strong>Post-Incident Review:</strong> Document lessons learned and add preventive
+            tests or controls to reduce recurrence risk.
+          </li>
+        </ol>
+
+        <h2>4. Security Contact</h2>
+        <p>
+          For security inquiries, vulnerability disclosures, or incident reports, contact the
+          ChangeGuard Labs security contact directly:
+          <a href="mailto:markspancer2018@gmail.com">markspancer2018@gmail.com</a>.
+        </p>
+        <p>
+          For information about data handling and zero-egress processing, see our
+          <a href="privacy.html">Privacy Policy</a>.
+        </p>
+      </article>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <span>WikiSweep for Confluence Cloud — Built 100% on Atlassian Forge.</span>
+        <span>
+          <a href="index.html">Overview</a> · <a href="privacy.html">Privacy</a> ·
+          <a href="security.html">Security</a> · <a href="eula.html">EULA</a> ·
+          <a href="support.html">Support</a>
+        </span>
+      </div>
+    </footer>
+  </body>
+</html>
